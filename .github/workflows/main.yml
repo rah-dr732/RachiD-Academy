@@ -1,0 +1,20 @@
+name: Deploy Website to IPFS via Pinata
+
+on:
+  push:
+    branches:
+      - main  # Runs automatically whenever code is pushed to the main branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Pin to Pinata IPFS
+        uses: pinatacloud/ipfs-pinata-deploy-action@v1.2.2 # Official Pinata Action
+        with:
+          pinata-jwt: ${{ secrets.PINATA_JWT }}
+          pin-name: "Cultural Studies Website"
+          path: "./" # Points to your root folder containing index.html
